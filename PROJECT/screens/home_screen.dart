@@ -23,10 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
     {'emoji': '😴', 'label': 'Sleepy'},
   ];
 
-  // Days of the week
   final List<String> days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
-  // Get emoji for a specific day (if any)
   String getEmojiForDay(DateTime date) {
     for (var mood in moods) {
       if (mood.date.year == date.year &&
@@ -40,11 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Start of the current week (Monday)
     final now = DateTime.now();
     final monday = now.subtract(Duration(days: now.weekday - 1));
 
-    // Build list of days in the week
     final weekDates = List.generate(
       7,
       (index) => monday.add(Duration(days: index)),
@@ -68,7 +63,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 24),
 
-              // Emoji Grid
               Expanded(
                 child: GridView.builder(
                   itemCount: moodEmojis.length,
@@ -123,7 +117,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 12),
 
-              // Weekly Date Strip
               SizedBox(
                 height: 80,
                 child: ListView.builder(

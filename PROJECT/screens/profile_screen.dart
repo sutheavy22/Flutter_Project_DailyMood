@@ -19,7 +19,6 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
       body: SingleChildScrollView(
-        /// 👈 FIX: make page scrollable
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,8 +53,6 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 24),
 
             if (moods.isNotEmpty) _buildMoodChart(moods),
-
-            /// 👈 NO Expanded
           ],
         ),
       ),

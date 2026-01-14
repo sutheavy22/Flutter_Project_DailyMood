@@ -23,7 +23,7 @@ class HistoryScreen extends StatelessWidget {
                   ),
                   title: Text(mood.note),
                   subtitle: Text(
-                    '${mood.dayName}'
+                    '${mood.dayName}-'
                     '${mood.date.year}-${mood.date.month.toString().padLeft(2, '0')}-${mood.date.day.toString().padLeft(2, '0')}',
                   ),
                 );
