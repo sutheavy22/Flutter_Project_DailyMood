@@ -22,7 +22,10 @@ class HistoryScreen extends StatelessWidget {
                     style: const TextStyle(fontSize: 28),
                   ),
                   title: Text(mood.note),
-                  subtitle: Text(mood.date.toString()),
+                  subtitle: Text(
+                    '${mood.dayName}'
+                    '${mood.date.year}-${mood.date.month.toString().padLeft(2, '0')}-${mood.date.day.toString().padLeft(2, '0')}',
+                  ),
                 );
               },
             ),

@@ -12,33 +12,32 @@ class ProfileScreen extends StatelessWidget {
     final totalMoods = moods.length;
     final lastDate = moods.isEmpty
         ? '-'
-        : '${moods.last.date.year}-${moods.last.date.month.toString().padLeft(2, '0')}-${moods.last.date.day.toString().padLeft(2, '0')}';
+        : '${moods.last.date.year}-'
+              '${moods.last.date.month.toString().padLeft(2, '0')}-'
+              '${moods.last.date.day.toString().padLeft(2, '0')}';
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
-      body: Padding(
+      body: SingleChildScrollView(
+        /// 👈 FIX: make page scrollable
         padding: const EdgeInsets.all(16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 20),
-
-            CircleAvatar(
-              radius: 40,
-              backgroundColor: Colors.deepPurple.shade100,
-              child: const Icon(
-                Icons.person,
-                size: 40,
-                color: Colors.deepPurple,
+            const Center(
+              child: CircleAvatar(
+                radius: 40,
+                child: Icon(Icons.person, size: 40),
               ),
             ),
-
             const SizedBox(height: 12),
-
-            const Text(
-              'SUTHEAVY',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            const Center(
+              child: Text(
+                'SUTHEAVY',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              ),
             ),
-
             const SizedBox(height: 32),
 
             _infoTile(
@@ -46,14 +45,17 @@ class ProfileScreen extends StatelessWidget {
               title: 'Total moods recorded',
               value: totalMoods.toString(),
             ),
-
             const SizedBox(height: 12),
-
             _infoTile(
               icon: Icons.calendar_today,
               title: 'Last mood date',
               value: lastDate,
             ),
+            const SizedBox(height: 24),
+
+            if (moods.isNotEmpty) _buildMoodChart(moods),
+
+            /// 👈 NO Expanded
           ],
         ),
       ),
@@ -85,6 +87,68 @@ class ProfileScreen extends StatelessWidget {
           Text(title),
           const Spacer(),
           Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMoodChart(List<Mood> moods) {
+    final Map<String, int> frequency = {
+      '😄': 0,
+      '😐': 0,
+      '😢': 0,
+      '😡': 0,
+      '😴': 0,
+    };
+
+    for (var mood in moods) {
+      if (frequency.containsKey(mood.emoji)) {
+        frequency[mood.emoji] = frequency[mood.emoji]! + 1;
+      }
+    }
+
+    final int total = moods.isEmpty ? 1 : moods.length;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.blue.shade50,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Mood Chart',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 16),
+
+          ...frequency.entries.map((entry) {
+            final percent = entry.value / total;
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Text(entry.key, style: const TextStyle(fontSize: 28)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: LinearProgressIndicator(
+                      value: percent,
+                      minHeight: 10,
+                      backgroundColor: Colors.blue.shade100,
+                      valueColor: const AlwaysStoppedAnimation(Colors.blue),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    entry.value.toString(),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+            );
+          }).toList(),
         ],
       ),
     );
